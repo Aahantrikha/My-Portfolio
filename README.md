@@ -1,59 +1,28 @@
-# Aahan Trikha - Portfolio
+# Aahan Trikha — Portfolio
 
-Welcome to my portfolio repository! This contains the source code for my personal portfolio website.
+This repository contains the source for a single-page personal portfolio website. The application lives in [`portfolio-app/`](portfolio-app/); it presents profile and education details, selected projects, skills, achievements, and contact links.
 
-## 🚀 Quick Start
+## Run the application
 
-The portfolio application is located in the `portfolio-app` directory.
-
-```bash
+```sh
 cd portfolio-app
 npm install
 npm start
 ```
 
-Visit [http://localhost:3000](http://localhost:3000) to view the portfolio.
+Create a production build with `npm run build`. See the [application README](portfolio-app/README.md) for the architecture, scripts, deployment configuration, and current form limitations.
 
-## 📂 Repository Structure
+## Repository contents
 
-```
-.
-├── portfolio-app/          # Main portfolio application
-│   ├── src/               # Source code
-│   ├── public/            # Static assets
-│   ├── package.json       # Dependencies
-│   └── README.md          # Detailed documentation
-└── README.md              # This file
-```
+- [`portfolio-app/`](portfolio-app/) — Create React App website, static assets, tests, and app-specific documentation.
+- [`netlify.toml`](netlify.toml) — Netlify build settings for the `portfolio-app` subdirectory.
+- [`PROJECT_SUMMARY.md`](PROJECT_SUMMARY.md), [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md), [`CHECKLIST.md`](CHECKLIST.md), [`GITHUB_SETUP.md`](GITHUB_SETUP.md), and [`GIT_COMMANDS.md`](GIT_COMMANDS.md) — project and setup notes.
 
-## 📖 Documentation
+## Live site
 
-For detailed information about the portfolio application, including:
-- Features
-- Installation instructions
-- Customization guide
-- Deployment options
+The configured portfolio URL responded successfully during this documentation review: [portfolio-app-nine-flax.vercel.app](https://portfolio-app-nine-flax.vercel.app/). A successful page response does not establish that every interactive feature is connected to a backend; the application README describes the current static/demo behavior.
 
-Please refer to the [portfolio-app/README.md](portfolio-app/README.md)
+## License
 
-## 🌐 Live Demo
+The application license is in [`portfolio-app/LICENSE`](portfolio-app/LICENSE) (MIT).
 
-(https://portfolio-app-nine-flax.vercel.app/)
-
-## 👨‍💻 About Me
-
-I'm Aahan Trikha, a Computer Science student at K.R. Mangalam University, passionate about building innovative software solutions. This portfolio showcases my projects, skills, and achievements.
-
-## 📧 Contact
-
-- **Email**: aahantrikha19@gmail.com
-- **LinkedIn**: [Aahan Trikha](https://www.linkedin.com/in/aahan-trikha-090a7a220)
-- **GitHub**: [aahantrikha](https://github.com/aahantrikha)
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](portfolio-app/LICENSE) file for details.
-
----
-
-**⭐ If you like this portfolio, please give it a star!**
