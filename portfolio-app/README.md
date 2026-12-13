@@ -1,170 +1,86 @@
-# Aahan Trikha - Portfolio Website
+# Portfolio Website
 
-A modern, responsive portfolio website showcasing my projects, skills, and achievements as a Computer Science student and Software Developer.
+A single-page portfolio for Aahan Trikha, built with Create React App. The page presents an animated hero, profile and education information, project cards, skill groups, achievements, and contact/social links. Most content is defined directly in `src/App.tsx`; this repository does not use a content API or database.
 
-![Portfolio Preview](https://img.shields.io/badge/React-18.3.1-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-4.9.5-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.17-38bdf8)
+The project cards currently link to the GitHub profile rather than individual project repositories. The contact form has no submission handler or configured service, and the newsletter control only shows a browser alert; neither stores or sends a message or subscription.
 
-## 🌟 Features
+## Architecture
 
-- **Modern UI/UX**: Clean, professional design with smooth animations and transitions
-- **Fully Responsive**: Optimized for all devices (desktop, tablet, mobile)
-- **Interactive Elements**: 
-  - 3D atomic orbital animation showcasing tech stack
-  - Hover effects on cards and buttons
-  - Smooth scroll animations
-  - Dynamic navigation with active section tracking
-- **Sections**:
-  - Hero section with animated tech stack visualization
-  - About Me with education, personal info, and skills overview
-  - Featured Projects showcase
-  - Technical Skills with proficiency levels
-  - Achievements & Recognition
-  - Contact section with social links
-
-## 🚀 Tech Stack
-
-- **Frontend Framework**: React 18.3.1
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS (via CDN)
-- **Icons**: Lucide React
-- **Build Tool**: Create React App
-- **Animations**: Custom CSS animations
-
-## 📦 Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/aahantrikha/portfolio.git
-cd portfolio/portfolio-app
+```mermaid
+flowchart LR
+  visitor[Visitor] --> cra[Create React App]
+  cra --> entry[src/index.tsx]
+  entry --> app[src/App.tsx]
+  app --> sections[Single-page sections\nHome, About, Projects, Skills, Achievements, Contact]
+  app --> css[App.css and index.css]
+  app --> icons[Lucide React]
+  app --> assets[public/ and src/assets]
+  app --> cdn[Tailwind CDN from public/index.html]
 ```
 
-2. Install dependencies:
-```bash
+`src/index.tsx` mounts the React app. `App.tsx` owns section navigation/scroll tracking and renders the portfolio content. Styling uses utility classes supplied by a Tailwind CDN script in `public/index.html`, plus local CSS for animations and layout. The UI contains no routing beyond the single page and no server-side behavior.
+
+## Stack
+
+- React `^19.2.3` and TypeScript `^4.9.5`
+- Create React App / `react-scripts` 5
+- Tailwind utility classes loaded from the CDN in `public/index.html`; local CSS animations in `src/App.css`
+- Lucide React icons
+- React Testing Library and Jest through the CRA test runner
+
+## Requirements and local development
+
+The Netlify configuration specifies Node.js 18. Install Node.js and npm, then run:
+
+```sh
+cd portfolio-app
 npm install
-```
-
-3. Start the development server:
-```bash
 npm start
 ```
 
-The app will open at [http://localhost:3000](http://localhost:3000)
+Create a production build with:
 
-## 🛠️ Available Scripts
-
-### `npm start`
-Runs the app in development mode at [http://localhost:3000](http://localhost:3000)
-
-### `npm test`
-Launches the test runner in interactive watch mode
-
-### `npm run build`
-Builds the app for production to the `build` folder
-
-### `npm run eject`
-**Note: This is a one-way operation!** Ejects from Create React App for full configuration control
-
-## 📁 Project Structure
-
-```
-portfolio-app/
-├── public/
-│   ├── aahan-photo.jpg      # Profile photo
-│   ├── index.html            # HTML template
-│   └── ...
-├── src/
-│   ├── App.tsx               # Main application component
-│   ├── App.css               # Custom animations and styles
-│   ├── index.tsx             # Application entry point
-│   └── ...
-├── package.json
-└── README.md
-```
-
-## 🎨 Customization
-
-### Update Personal Information
-Edit the content in `src/App.tsx`:
-- Personal details in the About section
-- Project information in the Projects section
-- Skills and proficiency levels
-- Achievements and awards
-- Contact information and social links
-
-### Modify Styling
-- Tailwind classes are used inline in components
-- Custom animations are defined in `src/App.css`
-- Color scheme uses purple/pink gradients (easily customizable)
-
-### Add New Sections
-Follow the existing section structure in `App.tsx` and add corresponding navigation items
-
-## 🌐 Deployment
-
-### Deploy to Vercel
-```bash
-npm install -g vercel
-vercel
-```
-
-### Deploy to Netlify
-```bash
+```sh
 npm run build
-# Drag and drop the 'build' folder to Netlify
 ```
 
-### Deploy to GitHub Pages
-1. Install gh-pages:
-```bash
-npm install --save-dev gh-pages
+The development server normally opens at `http://localhost:3000`.
+
+### Available scripts
+
+| Command | Description |
+|---|---|
+| `npm start` | Run the CRA development server |
+| `npm run build` | Build static files into `build/` (the script disables CRA's ESLint plugin) |
+| `npm test` | Run the CRA/Jest test runner |
+| `npm run eject` | Eject CRA configuration; this is a one-way operation |
+
+The only checked-in test is the default CRA “learn react link” starter assertion, not a test of the portfolio's features. Tests were not run during this documentation review. The build script's inline `DISABLE_ESLINT_PLUGIN=true` assignment is POSIX shell syntax; on Windows PowerShell, set `$env:DISABLE_ESLINT_PLUGIN = "true"` and run `npx react-scripts build` directly.
+
+## Deployment
+
+The repository includes deployment settings rather than a custom server:
+
+- Root [`netlify.toml`](../netlify.toml) builds from `portfolio-app/` and publishes `portfolio-app/build/`.
+- [`vercel.json`](vercel.json) configures a Create React App build, `build/` output, and an SPA rewrite to `index.html`.
+
+The portfolio URL [portfolio-app-nine-flax.vercel.app](https://portfolio-app-nine-flax.vercel.app/) returned HTTP 200 and the portfolio page title during the review on 2026-12-13. This verifies a response at that time, not every form action or project link.
+
+## Layout
+
+```text
+portfolio-app/
+├── public/       HTML template, profile photo, icons, and static assets
+├── src/
+│   ├── App.tsx   Portfolio content and interactions
+│   ├── App.css   Custom styling and animations
+│   ├── index.tsx React entry point
+│   └── App.test.tsx CRA starter test
+├── package.json  Scripts and dependencies
+└── LICENSE       MIT license text
 ```
 
-2. Add to `package.json`:
-```json
-"homepage": "https://aahantrikha.github.io/portfolio",
-"scripts": {
-  "predeploy": "npm run build",
-  "deploy": "gh-pages -d build"
-}
-```
+## License
 
-3. Deploy:
-```bash
-npm run deploy
-```
+MIT. See [`LICENSE`](LICENSE).
 
-## 📱 Responsive Design
-
-The portfolio is fully responsive with breakpoints for:
-- Mobile: < 768px
-- Tablet: 768px - 1024px
-- Desktop: > 1024px
-
-## ✨ Key Highlights
-
-- **3D Atomic Orbital Animation**: Unique tech stack visualization with orbiting technology badges
-- **Smooth Scroll Animations**: Elements fade in as you scroll through sections
-- **Interactive Cards**: Hover effects with scale, rotation, and glow
-- **Active Navigation**: Automatically highlights current section while scrolling
-- **Performance Optimized**: Fast loading with optimized assets
-
-## 📧 Contact
-
-- **Email**: aahantrikha19@gmail.com
-- **Phone**: +91 9540519594
-- **LinkedIn**: [Aahan Trikha](https://www.linkedin.com/in/aahan-trikha-090a7a220)
-- **GitHub**: [aahantrikha](https://github.com/aahantrikha)
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🙏 Acknowledgments
-
-- Built with [Create React App](https://create-react-app.dev/)
-- Icons from [Lucide React](https://lucide.dev/)
-- Styled with [Tailwind CSS](https://tailwindcss.com/)
-
----
-
-**Made with ❤️ by Aahan Trikha**
