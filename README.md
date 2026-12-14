@@ -38,7 +38,9 @@ Please refer to the [portfolio-app/README.md](portfolio-app/README.md)
 
 ## 🌐 Live Demo
 
-(https://portfolio-app-nine-flax.vercel.app/)
+- **Render preview:** https://my-portfolio-td1e.onrender.com
+- **Vercel:** https://portfolio-app-nine-flax.vercel.app/
+- **Support:** [aahantrikha19@gmail.com](mailto:aahantrikha19@gmail.com)
 
 ## 👨‍💻 About Me
 
